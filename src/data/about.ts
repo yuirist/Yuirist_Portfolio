@@ -1,0 +1,6 @@
+export const biography = [
+  "Yuirist is a Malaysian fingerstyle guitarist who transforms popular songs into expressive acoustic guitar arrangements. Through his passion for music and continuous learning, he creates guitar covers that blend melody, emotion, and storytelling, with the hope of inspiring others through the beauty of fingerstyle guitar.",
+  "His musical journey began during his teenage years when he first picked up the guitar. As he explored fingerstyle music, he was inspired by Sungha Jung, Anwar Amzah, and Eddie van der Meer. Their creativity and passion showed him that a single acoustic guitar could tell meaningful stories without words, and they continue to motivate him to improve every day.",
+  "Inspired by these artists, Yuirist started creating his own arrangements and sharing fingerstyle guitar covers on YouTube. Each video represents another step in his journey to refine his skills, express his own musical style, and connect with people through music.",
+  "Today, Yuirist continues to share fingerstyle guitar covers, perform at special events, and grow as a musician. While his journey is still unfolding, the inspiration from Sungha Jung, Anwar Amzah, and Eddie van der Meer remains at the heart of his passion. He hopes that one day, his music will inspire others just as his idols inspired him.",
+] as const;
