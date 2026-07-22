@@ -13,7 +13,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yuirist.com"),
+  metadataBase: new URL("https://yuirist.vercel.app"),
   title: "Yuirist - Fingerstyle Guitarist",
   description:
     "Official portfolio of Yuirist, a Malaysian fingerstyle guitarist creating expressive acoustic guitar covers and arrangements.",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://yuirist.com",
+    url: "https://yuirist.vercel.app",
     title: "Yuirist - Fingerstyle Guitarist",
     description:
       "Malaysian fingerstyle guitarist creating expressive acoustic guitar covers and arrangements.",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Yuirist Fingerstyle Guitarist Portfolio",
+        alt: "Yuirist - Fingerstyle Guitarist",
       },
     ],
   },
