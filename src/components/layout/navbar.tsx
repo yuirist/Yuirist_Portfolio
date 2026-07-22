@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -40,13 +41,13 @@ export function Navbar() {
         className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 sm:py-6 lg:px-10"
         aria-label="Main navigation"
       >
-        <a
+        <Link
           href="/"
           className="text-xl font-bold tracking-[0.2em] text-white transition-colors hover:text-gold sm:text-2xl"
           aria-label="Yuirist home"
         >
           YUIRIST
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-10 lg:flex">
           {links.map((link) => (

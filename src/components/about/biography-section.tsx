@@ -62,12 +62,12 @@ export function BiographySection() {
           <motion.div
             key={`${particle.left}-${particle.top}`}
             className="absolute rounded-full bg-gold"
-            style={{ boxShadow: "0 0 14px var(--accent-glow-strong)" }}
             style={{
               left: particle.left,
               top: particle.top,
               width: particle.size,
               height: particle.size,
+              boxShadow: "0 0 14px var(--accent-glow-strong)",
             }}
             animate={{ y: [0, -20, 0], opacity: [0.08, 0.2, 0.08] }}
             transition={{

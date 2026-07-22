@@ -121,10 +121,11 @@ const guitarsData = [
 ] as const;
 
 type GuitarId = (typeof guitarsData)[number]["id"];
+type HotspotId = (typeof guitarsData)[number]["hotspots"][number]["id"];
 
 export function GuitarHotspots() {
   const [activeGuitarId, setActiveGuitarId] = useState<GuitarId>("nexg-2");
-  const [activeHotspotId, setActiveHotspotId] = useState(
+  const [activeHotspotId, setActiveHotspotId] = useState<HotspotId>(
     guitarsData[0].hotspots[0].id,
   );
 
