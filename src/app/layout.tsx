@@ -14,12 +14,9 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yuirist.com"),
-  title: {
-    default: "Yuirist — Malaysian Fingerstyle Guitarist & Composer",
-    template: "%s | Yuirist",
-  },
+  title: "Yuirist - Fingerstyle Guitarist",
   description:
-    "Official portfolio of Yuirist, a Malaysian fingerstyle guitarist creating expressive acoustic guitar covers, collaborations, and original arrangements.",
+    "Official portfolio of Yuirist, a Malaysian fingerstyle guitarist creating expressive acoustic guitar covers and arrangements.",
   keywords: [
     "Yuirist",
     "Fingerstyle Guitar",
@@ -34,10 +31,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://yuirist.com",
-    title: "Yuirist — Malaysian Fingerstyle Guitarist",
+    title: "Yuirist - Fingerstyle Guitarist",
     description:
-      "Explore acoustic fingerstyle guitar covers, collaborations, and arrangements by Yuirist.",
-    siteName: "Yuirist Portfolio",
+      "Malaysian fingerstyle guitarist creating expressive acoustic guitar covers and arrangements.",
+    siteName: "Yuirist",
     images: [
       {
         url: "/og-image.jpg",
@@ -49,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yuirist — Malaysian Fingerstyle Guitarist",
+    title: "Yuirist - Fingerstyle Guitarist",
     description:
-      "Explore acoustic fingerstyle guitar covers, collaborations, and arrangements by Yuirist.",
+      "Malaysian fingerstyle guitarist creating expressive acoustic guitar covers and arrangements.",
     images: ["/og-image.jpg"],
   },
   icons: {
