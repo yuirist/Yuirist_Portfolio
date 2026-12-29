@@ -21,6 +21,7 @@ type AudioContextType = {
   currentTrack: AudioTrack | null;
   isPlaying: boolean;
   audioElement: HTMLAudioElement | null;
+  getAnalyser: () => AnalyserNode | null;
   playTrack: (track: AudioTrack) => void;
   pauseTrack: () => void;
   closePlayer: () => void;
@@ -30,6 +31,7 @@ const AudioContext = createContext<AudioContextType | null>(null);
 
 export function AudioProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
   const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
   const [currentTrack, setCurrentTrack] = useState<AudioTrack | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -39,7 +41,34 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     setAudioElement(node);
   }, []);
 
+  const getAnalyser = useCallback(() => analyserRef.current, []);
+
+  // The browser lets an <audio> element be connected only once. This used to live in the
+  // player bar, so closing the bar and playing again crashed the page.
+  const connectAnalyser = useCallback(() => {
+    if (!audioRef.current) return;
+
+    if (!analyserRef.current) {
+      const AudioContextClass =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof window.AudioContext })
+          .webkitAudioContext;
+      const audioContext = new AudioContextClass();
+      const analyser = audioContext.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.75;
+
+      audioContext.createMediaElementSource(audioRef.current).connect(analyser);
+      analyser.connect(audioContext.destination);
+      analyserRef.current = analyser;
+    }
+
+    void (analyserRef.current.context as globalThis.AudioContext).resume();
+  }, []);
+
   const playTrack = useCallback((track: AudioTrack) => {
+    connectAnalyser();
+
     const audio = audioRef.current;
     const isSameTrack =
       currentTrack?.audioSrc === track.audioSrc &&
@@ -52,7 +81,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
     setCurrentTrack(track);
     setIsPlaying(true);
-  }, [currentTrack]);
+  }, [connectAnalyser, currentTrack]);
 
   const pauseTrack = useCallback(() => {
     audioRef.current?.pause();
@@ -102,11 +131,20 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       currentTrack,
       isPlaying,
       audioElement,
+      getAnalyser,
       playTrack,
       pauseTrack,
       closePlayer,
     }),
-    [currentTrack, isPlaying, audioElement, playTrack, pauseTrack, closePlayer],
+    [
+      currentTrack,
+      isPlaying,
+      audioElement,
+      getAnalyser,
+      playTrack,
+      pauseTrack,
+      closePlayer,
+    ],
   );
 
   return (

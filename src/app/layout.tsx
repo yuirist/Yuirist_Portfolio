@@ -1,16 +1,23 @@
-import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, Unbounded } from "next/font/google";
 import { AudioPlayerBar } from "@/components/audio/audio-player";
-import { ThemePicker } from "@/components/ui/theme-picker";
 import { AudioProvider } from "@/context/audio-context";
 import { ThemeAccentProvider } from "@/context/theme-accent-context";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
   display: "swap",
 });
+
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const viewport: Viewport = { themeColor: "#d9dade" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yuirist.vercel.app"),
@@ -65,13 +72,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full scroll-smooth antialiased`}>
-      <body className="min-h-full bg-[#090909] font-sans text-white">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${unbounded.variable} ${instrumentSans.variable} antialiased`}
+    >
+      <body className="bg-ground font-sans text-ink">
         <AudioProvider>
           <ThemeAccentProvider>
             {children}
             <AudioPlayerBar />
-            <ThemePicker />
           </ThemeAccentProvider>
         </AudioProvider>
       </body>

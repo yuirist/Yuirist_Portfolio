@@ -10,86 +10,41 @@ import {
   type ReactNode,
 } from "react";
 
-export type AccentTheme = "gold" | "cyan" | "rosewood" | "emerald";
+export type AccentTheme = "blue" | "gold" | "cyan" | "rosewood" | "emerald";
 
+// Every accent is dark enough for white text and for the big name on the grey background.
 export const accentPalettes = {
-  gold: {
-    name: "Acoustic Gold",
-    primary: "amber-500",
-    glow: "rgba(245, 158, 11, 0.15)",
-    border: "border-amber-500/40",
-    text: "text-amber-500",
-    bgHover: "hover:bg-amber-500",
-    hex: "#f59e0b",
-  },
-  cyan: {
-    name: "Neon Cyan",
-    primary: "cyan-400",
-    glow: "rgba(34, 211, 238, 0.15)",
-    border: "border-cyan-400/40",
-    text: "text-cyan-400",
-    bgHover: "hover:bg-cyan-400",
-    hex: "#22d3ee",
-  },
-  rosewood: {
-    name: "Warm Rosewood",
-    primary: "rose-500",
-    glow: "rgba(244, 63, 94, 0.15)",
-    border: "border-rose-500/40",
-    text: "text-rose-500",
-    bgHover: "hover:bg-rose-500",
-    hex: "#f43f5e",
-  },
-  emerald: {
-    name: "Emerald Vibes",
-    primary: "emerald-400",
-    glow: "rgba(52, 211, 153, 0.15)",
-    border: "border-emerald-400/40",
-    text: "text-emerald-400",
-    bgHover: "hover:bg-emerald-400",
-    hex: "#34d399",
-  },
+  blue: { name: "Nexg Blue", hex: "#0a45e4" },
+  gold: { name: "Acoustic Gold", hex: "#9a5600" },
+  cyan: { name: "Sonic Teal", hex: "#006f82" },
+  rosewood: { name: "Warm Rosewood", hex: "#a3243b" },
+  emerald: { name: "Emerald Vibes", hex: "#0a7450" },
 } as const;
+
+const DEFAULT_ACCENT: AccentTheme = "blue";
 
 type ThemeAccentContextValue = {
   currentAccent: AccentTheme;
   setAccent: (accent: AccentTheme) => void;
-  palette: (typeof accentPalettes)[AccentTheme];
 };
 
 const ThemeAccentContext = createContext<ThemeAccentContextValue | null>(null);
 
 const STORAGE_KEY = "yuirist-accent-theme";
 
-function hexToRgb(hex: string) {
-  const normalized = hex.replace("#", "");
-  return {
-    r: Number.parseInt(normalized.slice(0, 2), 16),
-    g: Number.parseInt(normalized.slice(2, 4), 16),
-    b: Number.parseInt(normalized.slice(4, 6), 16),
-  };
-}
-
 function applyAccentVariables(accent: AccentTheme) {
-  const palette = accentPalettes[accent];
-  const root = document.documentElement;
-  const { r, g, b } = hexToRgb(palette.hex);
-
-  root.style.setProperty("--accent-color", palette.hex);
-  root.style.setProperty("--accent-glow", palette.glow);
-  root.style.setProperty("--accent-glow-soft", `rgba(${r}, ${g}, ${b}, 0.08)`);
-  root.style.setProperty("--accent-glow-strong", `rgba(${r}, ${g}, ${b}, 0.45)`);
-  root.style.setProperty("--accent-rgb", `${r} ${g} ${b}`);
-  root.dataset.accent = accent;
+  document.documentElement.style.setProperty(
+    "--accent-color",
+    accentPalettes[accent].hex,
+  );
 }
 
 export function ThemeAccentProvider({ children }: { children: ReactNode }) {
-  const [currentAccent, setCurrentAccent] = useState<AccentTheme>("gold");
+  const [currentAccent, setCurrentAccent] = useState<AccentTheme>(DEFAULT_ACCENT);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY) as AccentTheme | null;
-    const initial =
-      stored && stored in accentPalettes ? stored : ("gold" as AccentTheme);
+    const initial = stored && stored in accentPalettes ? stored : DEFAULT_ACCENT;
     setCurrentAccent(initial);
     applyAccentVariables(initial);
   }, []);
@@ -101,11 +56,7 @@ export function ThemeAccentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({
-      currentAccent,
-      setAccent,
-      palette: accentPalettes[currentAccent],
-    }),
+    () => ({ currentAccent, setAccent }),
     [currentAccent, setAccent],
   );
 

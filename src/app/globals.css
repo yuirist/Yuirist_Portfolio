@@ -1,141 +1,133 @@
 @import "tailwindcss";
 
+/* The colours come from the portrait: its backdrop, the guitar, the jacket and the tuners. */
 :root {
-  --background: #090909;
-  --foreground: #ffffff;
-  --accent-color: #f59e0b;
-  --accent-glow: rgba(245, 158, 11, 0.15);
-  --accent-glow-soft: rgba(245, 158, 11, 0.08);
-  --accent-glow-strong: rgba(245, 158, 11, 0.45);
-  --accent-rgb: 245 158 11;
+  --ground: #d9dade;
+  --ink: #0a1736;
+  --copper: #ffc9ae;
+  --accent-color: #0a45e4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-gold: var(--accent-color);
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-copper: var(--copper);
   --color-accent: var(--accent-color);
-  --color-bg-card: #181818;
-  --color-border: rgb(255 255 255 / 8%);
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #b5b5b5;
-  --font-sans: var(--font-manrope);
-  --shadow-glass: 0 12px 35px rgb(0 0 0 / 28%);
+  --font-sans: var(--font-instrument-sans);
+  --font-display: var(--font-unbounded);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 3rem);
 }
 
 @utility section-padding {
-  padding-top: clamp(6rem, 11vw, 10rem);
-  padding-bottom: clamp(6rem, 11vw, 10rem);
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
 }
 
-* {
-  box-sizing: border-box;
+@utility heading {
+  font-family: var(--font-unbounded);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4.6vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 @layer base {
   html {
-    background: var(--background);
+    background: var(--ground);
+    color-scheme: light;
     scroll-behavior: smooth;
     font-size: 112.5%; /* Scales base text from 16px to 18px */
   }
-}
 
-body {
-  min-width: 320px;
-  background: var(--background);
-  color: var(--foreground);
-  overflow-x: hidden;
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent-color) 28%, transparent);
+  background: var(--accent-color);
   color: #ffffff;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+/*
+ * First screen. The portrait is used twice: the full photo behind the name, and a cutout of
+ * the guitar and head in front of it. Both share .hero-photo so they always line up.
+ */
+.hero {
+  --photo-height: max(72vw, min(116svh, 178vw));
 }
 
-::-webkit-scrollbar-track {
-  background: #090909;
+.hero-photo {
+  position: absolute;
+  top: 0;
+  /* Moves the photo so the guitar neck always stands on the first "I" of the name. */
+  left: calc(50% + var(--photo-height) * 0.12 - 9.4vw);
+  height: var(--photo-height);
+  aspect-ratio: 853 / 1280;
+  translate: -50% 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-::-webkit-scrollbar-thumb {
-  border: 2px solid #090909;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent-color) 35%, #1a1a1a);
-}
-
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
+.hero-name {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--photo-height) * 0.125);
+  display: flex;
+  justify-content: center;
+  padding-right: 0.05em; /* evens out the letter-spacing after the last letter */
+  font-family: var(--font-unbounded);
+  font-weight: 800;
+  font-size: 20vw;
+  line-height: 0.74;
+  letter-spacing: -0.05em;
   color: var(--accent-color);
 }
 
-.nav-link::after {
-  position: absolute;
-  right: 50%;
-  bottom: 0;
-  left: 50%;
-  height: 1px;
-  content: "";
-  background: var(--accent-color);
-  transition: right 300ms ease, left 300ms ease;
+.hero-letter {
+  animation: strum 900ms cubic-bezier(0.2, 1.3, 0.35, 1) backwards;
+  animation-delay: calc(150ms + var(--i) * 60ms);
 }
 
-.nav-link:hover::after {
-  right: 0;
-  left: 0;
+@keyframes strum {
+  from {
+    opacity: 0;
+    transform: translateY(-45%);
+  }
 }
 
-.noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+.page-in {
+  animation: page-in 450ms ease-out backwards;
 }
 
-.portrait-frame::after {
-  position: absolute;
-  inset: -100% auto auto -140%;
-  width: 90%;
-  height: 300%;
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 5%), transparent);
-  transform: rotate(28deg);
-  transition: left 900ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.portrait-frame:hover::after {
-  left: 130%;
-}
-
-.accent-glow-orb {
-  background: var(--accent-glow);
-}
-
-.accent-card-hover {
-  transition:
-    border-color 500ms ease,
-    box-shadow 500ms ease,
-    transform 500ms ease;
-}
-
-.accent-card-hover:hover {
-  border-color: color-mix(in srgb, var(--accent-color) 25%, transparent);
-  box-shadow: 0 28px 80px var(--accent-glow-soft);
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

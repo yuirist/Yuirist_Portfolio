@@ -3,20 +3,28 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SocialLinks } from "@/components/layout/social-links";
+import { ThemePicker } from "@/components/ui/theme-picker";
 
 const links = [
-  { label: "About", href: "/#about" },
   { label: "Music", href: "/#collaborative" },
+  { label: "About", href: "/#about" },
   { label: "Guitars & Gear", href: "/guitars" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [pastName, setPastName] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 32);
+      setPastName(window.scrollY > window.innerHeight * 0.3);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,47 +37,56 @@ export function Navbar() {
     };
   }, [open]);
 
+  // The home page opens with the name in giant letters, so the small one waits for a scroll.
+  const showName = pathname !== "/" || pastName || open;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-white/[0.07] bg-[#090909]/75 shadow-[0_8px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        open
+          ? "bg-accent text-white"
+          : scrolled
+            ? "bg-ground text-ink shadow-[0_1px_0_rgb(10_23_54/12%)]"
+            : "text-ink"
       }`}
     >
       <nav
-        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 sm:py-6 lg:px-10"
+        className="shell flex h-16 items-center justify-between gap-6"
         aria-label="Main navigation"
       >
         <Link
           href="/"
-          className="text-xl font-bold tracking-[0.2em] text-white transition-colors hover:text-gold sm:text-2xl"
+          className={`font-display text-lg font-extrabold tracking-[-0.04em] transition-opacity duration-300 focus-visible:opacity-100 ${
+            showName ? "" : "opacity-0"
+          }`}
           aria-label="Yuirist home"
         >
           YUIRIST
         </Link>
 
-        <div className="hidden items-center gap-10 lg:flex">
+        <div className="hidden items-center gap-9 lg:flex">
           {links.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
-              className="nav-link relative py-2 text-base font-semibold uppercase tracking-wider text-white/60 transition-colors hover:text-white"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="font-medium decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
+          <ThemePicker />
         </div>
 
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-full border border-white/10 text-white lg:hidden"
+          className="-mr-3 grid size-12 place-items-center rounded-full lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Close navigation" : "Open navigation"}
         >
-          {open ? <X size={19} /> : <Menu size={19} />}
+          {open ? <X size={26} /> : <Menu size={26} />}
         </button>
       </nav>
 
@@ -77,29 +94,35 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-navigation"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-5.5rem)] border-t border-white/[0.07] bg-[#090909]/95 px-6 py-10 backdrop-blur-2xl lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-accent pt-8 pb-10 lg:hidden"
           >
-            <div className="flex flex-col">
+            <div className="shell flex flex-col gap-6">
               {links.map((link, index) => (
-                <motion.a
+                <motion.div
                   key={link.label}
-                  href={link.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.045 }}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-white/[0.07] py-5 text-2xl font-medium text-white/75 transition-colors hover:text-gold"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="mr-4 text-sm text-gold/60">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {link.label}
-                </motion.a>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="font-display text-3xl font-semibold tracking-[-0.04em]"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
               ))}
+            </div>
+            <div className="shell mt-12 flex items-center justify-between">
+              <SocialLinks />
+              <div className="rounded-full bg-ground px-2 py-1 text-ink">
+                <ThemePicker />
+              </div>
             </div>
           </motion.div>
         )}
