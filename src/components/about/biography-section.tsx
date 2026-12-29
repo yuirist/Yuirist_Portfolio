@@ -147,10 +147,10 @@ export function BiographySection() {
               aria-label="Social profiles"
             >
               <a
-                href="https://www.instagram.com/_dnishj?igsh=bXU3cjkwdHprbWVt&utm_source=qr"
+                href="https://www.tiktok.com/@yuirist?_r=1&_t=ZS-9Cco1t986Ue"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow Yuirist on Instagram"
+                aria-label="Follow Yuirist on TikTok"
                 className="flex size-14 items-center justify-center rounded-full border border-border bg-bg-card/60 p-4 text-text-secondary shadow-glass transition-all duration-300 hover:scale-110 hover:border-accent/40 hover:text-accent sm:size-16"
               >
                 <svg
@@ -166,9 +166,7 @@ export function BiographySection() {
                   className="sm:size-8"
                   aria-hidden="true"
                 >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  <path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z" />
                 </svg>
               </a>
               <a
